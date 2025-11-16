@@ -31,3 +31,22 @@ build/
 
 ### VS Code ###
 .vscode/
+
+
+# Log files
+*.log
+
+# Build files
+/target/
+
+# IDE files (IntelliJ, VS Code)
+.idea/
+.vscode/
+*.iml
+
+# Maven wrapper files (we might add this later)
+.mvn/
+
+# Dependency archives
+*.jar
+*.war

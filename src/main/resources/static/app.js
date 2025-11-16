@@ -18,19 +18,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Navigation Logic ---
 
         // Listen for a click on the "Report Issue" button
+// --- Navigation Logic (UPDATED with active class) ---
+
         navReport.addEventListener('click', () => {
-            pageList.classList.add('hidden'); // Hide the list page
-            pageReport.classList.remove('hidden'); // Show the report page
+            pageList.classList.add('hidden');
+            pageReport.classList.remove('hidden');
+
+            // --- ADD THESE TWO LINES ---
+            navReport.classList.add('active'); // Add active to the clicked button
+            navList.classList.remove('active'); // Remove from the other
         });
 
-        // Listen for a click on the "View Issues" button
         navList.addEventListener('click', () => {
-            pageReport.classList.add('hidden'); // Hide the report page
-            pageList.classList.remove('hidden'); // Show the list page
-            
-            // We'll also refresh the list every time we click here
-            // (We will build this function in the next step)
-            // loadAllIssues(); 
+            pageReport.classList.add('hidden');
+            pageList.classList.remove('hidden'); 
+            loadAllIssues();
+
+            // --- ADD THESE TWO LINES ---
+            navList.classList.add('active'); // Add active to the clicked button
+            navReport.classList.remove('active'); // Remove from the other
         });
 
     // --- Function to Fetch and Display Issues ---
@@ -76,11 +82,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // 1. Uncomment (remove the //) from the navList event listener
         //    so it looks like this:
         
-           navList.addEventListener('click', () => {
-               pageReport.classList.add('hidden');
-               pageList.classList.remove('hidden'); 
-               loadAllIssues(); // <--- UNCOMMENT THIS
-           });
+        //    navList.addEventListener('click', () => {
+        //        pageReport.classList.add('hidden');
+        //        pageList.classList.remove('hidden'); 
+        //        loadAllIssues(); // <--- UNCOMMENT THIS
+        //    });
 
            // --- Event Listeners for Filter Buttons ---
             const filterButtons = document.querySelectorAll('.filter-btn');

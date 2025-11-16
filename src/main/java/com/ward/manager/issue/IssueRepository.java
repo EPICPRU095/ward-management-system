@@ -1,7 +1,11 @@
 package com.ward.manager.issue;
 
-import org.springframework.data.jpa.repository.JpaRepository; // 1. We will import this
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List; // 1. We will import this
 
-public interface IssueRepository extends JpaRepository<Issue, Long> { // 2. Add this part
-    // 3. That's it. We leave this empty.
+public interface IssueRepository extends JpaRepository<Issue, Long> {
+
+    // 2. Add this one magic line:
+    List<Issue> findByCategory(String category);
+
 }

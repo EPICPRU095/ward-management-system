@@ -131,3 +131,28 @@ button[type="submit"] {
 .hidden {
     display: none;
 }
+
+/* --- Filter Bar Styling --- */
+#filter-bar {
+    display: flex;
+    flex-wrap: wrap; /* Allow buttons to wrap on small screens */
+    gap: 0.5rem; /* Add spacing between buttons */
+    margin-bottom: 1rem;
+}
+
+.filter-btn {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    border: 1px solid #005a9c; /* Blue border */
+    background-color: #ffffff; /* White background */
+    color: #005a9c; /* Blue text */
+    border-radius: 20px; /* Make them rounded "pills" */
+    cursor: pointer;
+}
+
+/* Style for the *active* filter button */
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #005a9c; /* Blue background */
+    color: #ffffff; /* White text */
+}

@@ -14,10 +14,19 @@ public class IssueController {
     private IssueRepository issueRepository;
 
     // 4. --- Endpoint for GET /api/issues (Read all issues) ---
+    // 4. --- Endpoint for GET /api/issues (Read all issues) ---
+// (This method is now UPDATED)
     @GetMapping
-    public List<Issue> getAllIssues() {
-        // 5. Use the repository's magic "findAll" method
-        return issueRepository.findAll();
+    public List<Issue> getAllIssues(@RequestParam(required = false) String category) { // 1. Added @RequestParam
+
+        // 2. Add this new logic
+        if (category != null && !category.isEmpty() && !category.equals("all")) {
+            // If a category is provided (and not "all"), use our new method
+            return issueRepository.findByCategory(category);
+        } else {
+            // Otherwise, just return all issues
+            return issueRepository.findAll();
+        }
     }
 
     // 6. --- Endpoint for POST /api/issues (Create a new issue) ---
@@ -31,4 +40,6 @@ public class IssueController {
         // 9. Use the repository's magic "save" method and return the saved issue
         return issueRepository.save(newIssue);
     }
+
+
 }

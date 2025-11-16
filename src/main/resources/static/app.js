@@ -35,28 +35,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Function to Fetch and Display Issues ---
 
-        async function loadAllIssues() {
-            // Call our Java backend's GET /api/issues endpoint
-            const response = await fetch('/api/issues');
-            
-            // Wait for the response and parse it as JSON
+        // --- Function to Fetch and Display Issues (UPDATED for filters) ---
+        async function loadAllIssues(category = 'all') { // 1. Added a parameter!
+
+            // 2. Build the URL dynamically based on the category
+            let url = '/api/issues';
+            if (category !== 'all') {
+                url += `?category=${category}`; // e.g., /api/issues?category=road
+            }
+
+            // Call our Java backend's GET endpoint
+            const response = await fetch(url); // 3. Use the new dynamic URL
+
+            // ... the rest of the function is exactly the same! ...
             const issues = await response.json();
 
-            // Clear out any old content
             issueListContainer.innerHTML = ''; 
 
             if (issues.length === 0) {
                 issueListContainer.innerHTML = '<p>No issues reported yet.</p>';
-                return; // Stop here
+                return;
             }
-            
-            // Loop through each issue in the array
+
             issues.forEach(issue => {
-                // Create a new div "card" for each issue
                 const issueCard = document.createElement('div');
-                issueCard.className = 'issue-card'; // So we can style it (from style.css)
-                
-                // Use template literals (backticks) to build the HTML
+                issueCard.className = 'issue-card';
                 issueCard.innerHTML = `
                     <h3>${issue.title}</h3>
                     <p><strong>Category:</strong> ${issue.category}</p>
@@ -64,8 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p><strong>Location:</strong> ${issue.location}</p>
                     <p><strong>Reported:</strong> ${new Date(issue.reportedOn).toLocaleString()}</p>
                 `;
-                
-                // Add the new card to the container
                 issueListContainer.appendChild(issueCard);
             });
         }
@@ -81,10 +82,29 @@ document.addEventListener('DOMContentLoaded', () => {
                loadAllIssues(); // <--- UNCOMMENT THIS
            });
 
+           // --- Event Listeners for Filter Buttons ---
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // 1. Get the category from the button's "data-category" attribute
+                    const category = btn.dataset.category;
+
+                    // 2. Call our updated function with that category
+                    loadAllIssues(category);
+
+                    // 3. (Polish) Update the "active" class
+                    // Remove .active from all buttons
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    // Add .active to just the one we clicked
+                    btn.classList.add('active');
+                });
+            });
+
         // 2. Call the function one time when the page loads
         //    Add this line at the very bottom, right before the final "});"
         //
-        //    loadAllIssues();    
+           loadAllIssues();    
 
         
 
